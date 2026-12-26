@@ -1,0 +1,233 @@
+
+# ==========================================
+# AI/ML E-COMMERCE CHATBOT
+# Developed using Python
+# Runs directly in Pydroid 3
+# ==========================================
+
+print("=" * 45)
+print("       WELCOME TO E-COMMERCE CHATBOT")
+print("=" * 45)
+
+# Product database
+products = {
+    1: {"name": "Laptop", "price": 45000, "category": "Electronics"},
+    2: {"name": "Smartphone", "price": 18000, "category": "Electronics"},
+    3: {"name": "Headphones", "price": 1500, "category": "Electronics"},
+    4: {"name": "Smart Watch", "price": 2500, "category": "Accessories"},
+    5: {"name": "Shoes", "price": 1200, "category": "Fashion"},
+    6: {"name": "Backpack", "price": 900, "category": "Accessories"},
+}
+
+# Shopping cart
+cart = {}
+
+
+# Display products
+def show_products():
+    print("\n------ AVAILABLE PRODUCTS ------")
+
+    for product_id, item in products.items():
+        print(
+            product_id, ".",
+            item["name"],
+            "- Rs.", item["price"],
+            "|", item["category"]
+        )
+
+
+# Search products
+def search_product():
+    keyword = input("\nEnter product name: ").lower()
+
+    found = False
+
+    for product_id, item in products.items():
+        if keyword in item["name"].lower():
+            print(
+                "Found:",
+                item["name"],
+                "- Rs.", item["price"]
+            )
+            found = True
+
+    if not found:
+        print("Sorry! Product not found.")
+
+
+# Add product to cart
+def add_to_cart():
+    show_products()
+
+    try:
+        product_id = int(input("\nEnter product ID: "))
+
+        if product_id in products:
+            quantity = int(input("Enter quantity: "))
+
+            if quantity > 0:
+                cart[product_id] = (
+                    cart.get(product_id, 0) + quantity
+                )
+                print("Product added to cart successfully!")
+            else:
+                print("Quantity must be greater than zero.")
+
+        else:
+            print("Invalid product ID.")
+
+    except ValueError:
+        print("Please enter a valid number.")
+
+
+# View shopping cart
+def view_cart():
+    print("\n--------- YOUR SHOPPING CART ---------")
+
+    if not cart:
+        print("Your cart is empty.")
+        return
+
+    total = 0
+
+    for product_id, quantity in cart.items():
+        item = products[product_id]
+
+        subtotal = item["price"] * quantity
+        total += subtotal
+
+        print(
+            item["name"],
+            "| Quantity:", quantity,
+            "| Price: Rs.", subtotal
+        )
+
+    print("--------------------------------------")
+    print("Total Amount: Rs.", total)
+
+
+# Remove product from cart
+def remove_from_cart():
+    if not cart:
+        print("Your cart is empty.")
+        return
+
+    view_cart()
+
+    try:
+        product_id = int(
+            input("\nEnter product ID to remove: ")
+        )
+
+        if product_id in cart:
+            del cart[product_id]
+            print("Product removed successfully!")
+        else:
+            print("Product not found in cart.")
+
+    except ValueError:
+        print("Please enter a valid number.")
+
+
+# Checkout
+def checkout():
+    if not cart:
+        print("Your cart is empty. Add products first.")
+        return
+
+    view_cart()
+
+    confirm = input(
+        "\nDo you want to confirm this demo order? (yes/no): "
+    ).lower()
+
+    if confirm == "yes":
+        print("\nOrder placed successfully!")
+        print("Thank you for shopping with us!")
+
+        cart.clear()
+
+    else:
+        print("Order cancelled.")
+
+
+# Chatbot response
+def chatbot_response():
+    message = input("\nYou: ").lower()
+
+    if "hello" in message or "hi" in message:
+        print("Bot: Hello! Welcome to our online store.")
+
+    elif "help" in message:
+        print("Bot: I can help you search products,")
+        print("view products and manage your shopping cart.")
+
+    elif "price" in message:
+        print("Bot: You can check product prices")
+        print("using the View Products option.")
+
+    elif "thank" in message:
+        print("Bot: You're welcome! Happy shopping!")
+
+    elif "bye" in message:
+        print("Bot: Thank you for visiting!")
+        return False
+
+    else:
+        print("Bot: Sorry, I don't understand.")
+        print("Please try another message.")
+
+    return True
+
+
+# Main program
+def main():
+
+    while True:
+
+        print("\n========== MAIN MENU ==========")
+        print("1. View Products")
+        print("2. Search Product")
+        print("3. Add to Cart")
+        print("4. View Cart")
+        print("5. Remove from Cart")
+        print("6. Checkout")
+        print("7. Chat with Bot")
+        print("8. Exit")
+
+        choice = input("\nEnter your choice (1-8): ")
+
+        if choice == "1":
+            show_products()
+
+        elif choice == "2":
+            search_product()
+
+        elif choice == "3":
+            add_to_cart()
+
+        elif choice == "4":
+            view_cart()
+
+        elif choice == "5":
+            remove_from_cart()
+
+        elif choice == "6":
+            checkout()
+
+        elif choice == "7":
+            if not chatbot_response():
+                break
+
+        elif choice == "8":
+            print("\nThank you for using our chatbot!")
+            print("Have a great day!")
+            break
+
+        else:
+            print("Invalid choice. Please select 1-8.")
+
+
+# Run chatbot
+if __name__ == "__main__":
+    main()
